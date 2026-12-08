@@ -1,42 +1,35 @@
-import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
+import { CIN, EMAIL, PHONE, PHONE_TEL, LINKEDIN } from '../content'
 
 export default function Footer() {
   return (
-    <motion.footer
-      className="footer"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-    >
-      <div className="container">
-        <div className="footer__content">
-          <a href="#" className="footer__logo">
-            <span className="logo-img-wrap">
-              <img
-                src="/company-logo.png"
-                alt="Ekara Financials"
-                className="logo-img"
-                onError={(e) => {
-                  e.target.style.display = 'none'
-                  e.target.nextElementSibling?.classList.add('show')
-                }}
-              />
-              <span className="logo-fallback" aria-hidden="true">
-                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="20" cy="20" r="19" stroke="currentColor" strokeWidth="2" fill="none" />
-                  <text x="20" y="26" textAnchor="middle" fontSize="18" fontWeight="700" fill="currentColor" fontFamily="system-ui">E</text>
-                </svg>
-              </span>
-            </span>
+    <footer className="footer">
+      <div className="container footer__content">
+        <p className="footer__legal">
+          Ekara Financial Services Pvt Ltd
+          <br />
+          CIN {CIN}
+          <br />
+          Registered office: Plot No. F-02, Sector-5, Bokaro Steel City, Jharkhand 827006. Also in Ludhiana.
+        </p>
+        <p className="footer__contact">
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <span aria-hidden="true"> · </span>
+          <a href={`tel:${PHONE_TEL}`}>{PHONE}</a>
+          <span aria-hidden="true"> · </span>
+          <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+            LinkedIn
           </a>
-          <p className="footer__legal">Ekara Financial Services Pvt Ltd. Regd Office: Plot No. F/2, Sector-5 C, Bokaro Steel City, Jharkhand 827006</p>
-          <p className="footer__links">
-            <a href="#privacy">Privacy Policy</a>
-          </p>
-          <p className="footer__domain"><a href="https://ekara.co.in">ekara.co.in</a></p>
-        </div>
+        </p>
+        <p className="footer__links">
+          <Link to="/ca-partners">CA partners</Link>
+          <Link to="/business-owners">Business owners</Link>
+          <Link to="/investors">Investors</Link>
+          <Link to="/contact">Contact</Link>
+          <Link to="/privacy">Privacy</Link>
+        </p>
+        <p className="footer__copy">© 2026 Ekara Financial Services Pvt Ltd</p>
       </div>
-    </motion.footer>
+    </footer>
   )
 }
